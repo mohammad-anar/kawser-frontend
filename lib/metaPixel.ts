@@ -13,7 +13,7 @@ declare global {
 }
 
 export const META_PIXEL_ID =
-  process.env.NEXT_PUBLIC_META_PIXEL_ID || "995456930309440";
+  process.env.NEXT_PUBLIC_META_PIXEL_ID || "1625483906020094";
 
 /**
  * Retrieve test event code from URL query param, localStorage, or environment variable
