@@ -19,8 +19,8 @@ if (firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.messagin
 
   messaging.onBackgroundMessage((payload) => {
     const data = payload.data || {};
-    const title = (payload.notification && payload.notification.title) || '🛒 নতুন অর্ডার এসেছে!';
-    const body = (payload.notification && payload.notification.body) || 'অর্ডারটি দেখতে ক্লিক করুন।';
+    const title = data.title || (payload.notification && payload.notification.title) || '🛒 নতুন অর্ডার এসেছে!';
+    const body = data.body || (payload.notification && payload.notification.body) || 'অর্ডারটি দেখতে ক্লিক করুন।';
     const targetUrl = data.url || '/admin/orders';
     const badgeCount = parseInt(data.badgeCount || '1', 10);
 
