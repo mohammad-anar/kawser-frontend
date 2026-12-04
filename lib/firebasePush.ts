@@ -8,18 +8,20 @@ const FCM_TOKEN_STORAGE_KEY = "pc_fcm_token";
 
 function getFirebaseConfig() {
   return {
-    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "",
-    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "",
-    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "",
-    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "",
-    messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "",
-    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "",
+    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyBhEgY7vMhZftiUpZ0nRU7nZUOsjvbqWeA",
+    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "xovaar-8f806.firebaseapp.com",
+    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "xovaar-8f806",
+    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "xovaar-8f806.firebasestorage.app",
+    messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "759233479062",
+    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:759233479062:web:4102608d710757ee4eddb7",
   };
 }
 
 export function isFirebaseConfigured(): boolean {
   const cfg = getFirebaseConfig();
-  const vapidKey = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY || "";
+  const vapidKey =
+    process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY ||
+    "BPTnqhSrjWI_hVOwW1byFL7wn_559EuRir147jk5iZbgRxKMYgMdoY9N2WEuJeVxQ5CQlU6Z7bfOGZt-CgvmoGs";
   return Boolean(cfg.apiKey && cfg.projectId && cfg.messagingSenderId && cfg.appId && vapidKey);
 }
 
@@ -114,7 +116,9 @@ export async function enableAdminPushNotifications(): Promise<{
       return { ok: false, reason: "Firebase Messaging চালু করা যায়নি।" };
     }
 
-    const vapidKey = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY || "";
+    const vapidKey =
+      process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY ||
+      "BPTnqhSrjWI_hVOwW1byFL7wn_559EuRir147jk5iZbgRxKMYgMdoY9N2WEuJeVxQ5CQlU6Z7bfOGZt-CgvmoGs";
     const token = await getToken(messaging, {
       vapidKey,
       serviceWorkerRegistration: swRegistration,
