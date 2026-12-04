@@ -21,7 +21,19 @@ import {
   Volume2,
   VolumeX,
   Play,
+  BellRing,
+  BellOff,
 } from "lucide-react";
+import { toast } from "sonner";
+import {
+  enableAdminPushNotifications,
+  disableAdminPushNotifications,
+  getSavedFcmToken,
+  isPushSupported,
+  resetPwaAppBadge,
+  setPwaAppBadge,
+  subscribeForegroundPush,
+} from "@/lib/firebasePush";
 import { useAppDispatch, useAppSelector } from "@/lib/redux/hooks";
 import { logout } from "@/lib/redux/slices/authSlice";
 import { useAdminSocket, NewOrderPayload } from "@/lib/useAdminSocket";
@@ -49,6 +61,8 @@ export default function AdminNav() {
   const [notifications, setNotifications] = useState<AdminNotification[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [isOrderSoundEnabled, setIsOrderSoundEnabled] = useState(false);
+  const [isPushEnabled, setIsPushEnabled] = useState(false);
+  const [isPushLoading, setIsPushLoading] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Load saved notifications from localStorage on mount and sanitize corrupted items
@@ -62,6 +76,15 @@ export default function AdminNav() {
           setOrderNotificationSoundEnabled(true);
         }
       } catch {}
+
+      // Restore push notification state & foreground listener
+      if (isPushSupported() && Notification.permission === "granted" && getSavedFcmToken()) {
+        setIsPushEnabled(true);
+        void enableAdminPushNotifications();
+      }
+      const unsubPush = subscribeForegroundPush(() => {
+        // Badge synced automatically via unreadCount / SW
+      });
 
       // Restore notifications
       try {
@@ -92,6 +115,9 @@ export default function AdminNav() {
           localStorage.removeItem("pc_admin_notifications");
         } catch {}
       }
+      return () => {
+        if (unsubPush) unsubPush();
+      };
     }
   }, []);
 
@@ -156,13 +182,42 @@ export default function AdminNav() {
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
+  // Sync PWA app icon badge count with unread notification count
+  useEffect(() => {
+    setPwaAppBadge(unreadCount);
+  }, [unreadCount]);
+
+  const handleTogglePush = async () => {
+    if (isPushLoading) return;
+    setIsPushLoading(true);
+    try {
+      if (isPushEnabled) {
+        await disableAdminPushNotifications();
+        setIsPushEnabled(false);
+        toast.info("PWA Push Notification বন্ধ করা হয়েছে।");
+      } else {
+        const result = await enableAdminPushNotifications();
+        if (result.ok) {
+          setIsPushEnabled(true);
+          toast.success("PWA Push Notification চালু হয়েছে! অ্যাপ বন্ধ থাকলেও অর্ডার নোটিফিকেশন পাবেন।");
+        } else {
+          toast.error(result.reason || "Push Notification চালু করা যায়নি।");
+        }
+      }
+    } finally {
+      setIsPushLoading(false);
+    }
+  };
+
   const markAllAsRead = () => {
     const updated = notifications.map((n) => ({ ...n, read: true }));
     saveNotifications(updated);
+    void resetPwaAppBadge();
   };
 
   const clearAllNotifications = () => {
     saveNotifications([]);
+    void resetPwaAppBadge();
   };
 
   const handleNotificationClick = (notif: AdminNotification) => {
@@ -294,6 +349,22 @@ export default function AdminNav() {
           >
             <Play size={14} />
             <span className="hidden sm:inline">Test Sound</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleTogglePush}
+            disabled={isPushLoading}
+            aria-label={isPushEnabled ? "Turn PWA Push off" : "Turn PWA Push on"}
+            aria-pressed={isPushEnabled}
+            title={isPushEnabled ? "PWA Push চালু আছে (বন্ধ করতে ক্লিক করুন)" : "অ্যাপ বন্ধ থাকলেও অর্ডার নোটিফিকেশন পেতে চালু করুন"}
+            className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer disabled:opacity-60 ${
+              isPushEnabled
+                ? "border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300"
+                : "border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+            }`}
+          >
+            {isPushEnabled ? <BellRing size={14} /> : <BellOff size={14} />}
+            <span className="hidden sm:inline">{isPushEnabled ? "Push On" : "Push Off"}</span>
           </button>
         </div>
 
