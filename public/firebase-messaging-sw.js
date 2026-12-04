@@ -24,21 +24,27 @@ if (firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.messagin
     const targetUrl = data.url || '/admin/orders';
     const badgeCount = parseInt(data.badgeCount || '1', 10);
 
+    const tasks = [
+      self.registration.showNotification(title, {
+        body,
+        icon: '/icon.png',
+        badge: '/icon.png',
+        tag: data.orderId ? `order-${data.orderId}` : 'new-order',
+        renotify: true,
+        requireInteraction: true,
+        vibrate: [200, 100, 200],
+        data: { url: targetUrl },
+      }),
+    ];
+
     // Update PWA App Icon Badge Count in background
     if (self.navigator && typeof self.navigator.setAppBadge === 'function') {
-      self.navigator.setAppBadge(isNaN(badgeCount) ? 1 : badgeCount).catch(() => {});
+      tasks.push(
+        self.navigator.setAppBadge(isNaN(badgeCount) ? 1 : badgeCount).catch(() => {})
+      );
     }
 
-    return self.registration.showNotification(title, {
-      body,
-      icon: '/icon.png',
-      badge: '/icon.png',
-      tag: data.orderId ? `order-${data.orderId}` : 'new-order',
-      renotify: true,
-      requireInteraction: true,
-      vibrate: [200, 100, 200],
-      data: { url: targetUrl },
-    });
+    return Promise.all(tasks);
   });
 }
 
