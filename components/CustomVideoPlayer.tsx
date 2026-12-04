@@ -68,7 +68,7 @@ export default function CustomVideoPlayer({
 
         {/* Play / Pause / Replay Button Inside the Video */}
         {(!isPlaying || isEnded) && (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/40 backdrop-blur-[2px] transition-all duration-300">
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/25 transition-all duration-300">
             <button
               onClick={(e) => {
                 e.stopPropagation();

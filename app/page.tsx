@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import OrderModal from "@/components/OrderModal";
+import OrderForm from "@/components/OrderForm";
 import FloatingBuyBar from "@/components/FloatingBuyBar";
 import OfferPopup from "@/components/OfferPopup";
 import CustomVideoPlayer from "@/components/CustomVideoPlayer";
@@ -14,12 +15,10 @@ import {
   ShieldCheck,
   Truck,
   RefreshCw,
-  Award,
   ChevronLeft,
   ChevronRight,
   Zap,
   ShoppingBag,
-  Sparkles,
   Lock,
   Clock,
   ThumbsUp,
@@ -259,28 +258,12 @@ export default function Home() {
       {/* =========================================================================
           1. HERO SECTION (Redesigned with Crystal Clear Light & Dark Theme Contrast)
       ========================================================================= */}
-      <section className="relative min-h-[92vh] flex items-center pt-24 sm:pt-28 pb-12 overflow-hidden bg-gradient-to-b from-blue-50/50 via-white to-slate-50 dark:from-[#080817] dark:via-[#0c0c24] dark:to-[#080817]">
-        {/* Video / Background Texture */}
-        <div className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20">
-          <video
-            className="w-full h-full object-cover"
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-label="Care Zone BD Top Notch Silicone Sleeve Preview Video"
-          >
-            <source src="/images/video.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-blue-50/60 dark:from-[#080817]/95 dark:via-[#080817]/80 dark:to-blue-950/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/40 dark:from-[#080817] dark:via-transparent dark:to-transparent" />
-        </div>
-
-        <div className="relative z-10 max-w-6xl mx-auto px-4 py-10 md:py-16">
-          <div className="max-w-2xl space-y-5">
+      <section className="relative pt-24 sm:pt-28 overflow-hidden bg-gradient-to-b from-blue-50/50 via-white to-slate-50 dark:from-[#080817] dark:via-[#0c0c24] dark:to-[#080817]">
+        <div className="relative z-10 max-w-6xl mx-auto p-[30px] flex flex-col items-center justify-center">
+          <div className="max-w-2xl w-full space-y-5 flex flex-col items-center text-center">
             {/* Recent Order Alert Banner (Clean High-Contrast Emerald Card) */}
             {lastOrder && (
-              <div className="bg-emerald-50/95 dark:bg-emerald-950/40 border-2 border-emerald-400/80 dark:border-emerald-600/80 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md shadow-emerald-500/10 animate-fadeIn backdrop-blur-sm">
+              <div className="w-full bg-emerald-50/95 dark:bg-emerald-950/40 border-2 border-emerald-400/80 dark:border-emerald-600/80 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md shadow-emerald-500/10 animate-fadeIn backdrop-blur-sm text-center sm:text-left">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md">
                     <CheckCircle2 size={20} />
@@ -303,43 +286,17 @@ export default function Home() {
               </div>
             )}
 
-            {/* Top Quality Badge */}
-            <div className="inline-flex items-center gap-2 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 rounded-full px-4 py-1.5 shadow-sm">
-              <Award size={15} className="text-blue-600 dark:text-blue-400" />
-              <span className="text-blue-700 dark:text-blue-300 text-xs font-extrabold tracking-wide">
-                🔥 অরিজিনাল লাভ লক সিলিকন স্লিভ — ২৫,০০০+ গ্রাহকের আস্থা ও সন্তুষ্টি
-              </span>
-            </div>
-
             {/* Main Headline */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white leading-[1.25] tracking-tight">
-              টপ নচ ম্যাজিক স্লিভ — সঙ্গীর সাথে মুহূর্তগুলোকে করুন{" "}
-              <span className="text-gradient-blue">অবিস্মরণীয় ও আনন্দময়</span>
+              প্রিমিয়াম সিলিকন কনডম যা আপনার সাইজ বাড়িয়ে{" "}
+              <span className="text-gradient-blue">পার্টনারকে দেয় সর্বোচ্চ সন্তুষ্টি।</span>
             </h1>
 
-            {/* Sub-headline */}
-            <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 font-medium leading-relaxed">
-              দাম্পত্য জীবনে বাড়তি আনন্দ ও আত্মবিশ্বাসের জন্য প্রিমিয়াম আল্ট্রা-সফট সিলিকন ম্যাজিক স্লিভ। আরামদায়ক ফিটিং এবং দীর্ঘস্থায়ী ভালোবাসার সেরা অনুভূতি।
-            </p>
-
-            {/* Key Feature Pills */}
-            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold text-slate-700 dark:text-slate-300">
-              <span className="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700 flex items-center gap-1.5">
-                🛡️ ১০০% প্রিমিয়াম সফট সিলিকন
-              </span>
-              <span className="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700 flex items-center gap-1.5">
-                💧 ধুয়ে ৭০০-৮০০ বার ব্যবহারযোগ্য
-              </span>
-              <span className="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700 flex items-center gap-1.5">
-                🔒 ১০০% গোপনীয় প্যাকেজিং
-              </span>
-            </div>
-
             {/* Pricing & Free Bonus Highlight Card */}
-            <div className="flex flex-col sm:flex-row items-stretch gap-3 pt-2">
-              <div className="bg-white dark:bg-slate-900/90 border-2 border-blue-200 dark:border-blue-800 rounded-2xl px-5 py-3 shadow-md shadow-blue-100/50 dark:shadow-none flex flex-col justify-center">
+            <div className="w-full flex flex-col sm:flex-row items-stretch justify-center gap-3 pt-2">
+              <div className="bg-white dark:bg-slate-900/90 border-2 border-blue-200 dark:border-blue-800 rounded-2xl px-5 py-3 shadow-md shadow-blue-100/50 dark:shadow-none flex flex-col items-center justify-center">
                 <span className="text-slate-500 dark:text-slate-400 text-xs block font-semibold">বর্তমান অফার প্রাইজ:</span>
-                <div className="flex items-baseline gap-2.5 mt-0.5">
+                <div className="flex items-baseline justify-center gap-2.5 mt-0.5">
                   <span className="text-3xl font-black text-blue-600 dark:text-blue-400">৳৯৫০</span>
                   <span className="text-sm text-slate-400 line-through">৳১,৯৫০</span>
                   <span className="text-xs font-black text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-700">
@@ -371,7 +328,7 @@ export default function Home() {
             </div>
 
             {/* CTA Button */}
-            <div className="pt-2 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+            <div className="pt-2 w-full flex flex-col sm:flex-row gap-3 items-center justify-center">
               <button
                 id="hero-order-btn"
                 onClick={() => setModalOpen(true)}
@@ -386,59 +343,13 @@ export default function Home() {
       </section>
 
       {/* =========================================================================
-          2. WHY BUY SECTION
-      ========================================================================= */}
-      <section className="py-14 sm:py-18 bg-slate-50 dark:bg-[#0c0c24] relative border-t border-slate-200 dark:border-slate-800">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold mb-3">
-              🔥 এই বছরের সেরা অফার
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 dark:text-white">
-              কেন নিবেন এই <span className="text-gradient-blue">ম্যাজিক স্লিভ?</span>
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-sm mt-2 font-medium">
-              ১০০% খাঁটি ও কার্যকর বৈশিষ্ট্যসমূহ এক নজরে দেখে নিন
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-            {WHY_POINTS.map((item, idx) => (
-              <div
-                key={idx}
-                className="bg-white dark:bg-slate-900 p-4 sm:p-5 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-600 rounded-2xl flex items-start gap-3.5 transition-all hover:shadow-md hover:shadow-blue-50 dark:hover:shadow-none duration-300 shadow-sm"
-              >
-                <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 border border-blue-200 dark:border-blue-800 font-black text-sm">
-                  ✔
-                </div>
-                <div>
-                  <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed font-semibold">
-                    {item.text}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center pt-8">
-            <button
-              onClick={() => setModalOpen(true)}
-              className="btn-gold py-3.5 px-8 rounded-xl text-sm sm:text-base font-black inline-flex items-center gap-2 shadow-lg pulse-gold cursor-pointer"
-            >
-              <ShoppingBag size={18} /> অর্ডার করতে চাই (৳৯৫০)
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          3. VIDEO SHOWCASE SECTION
+          2. VIDEO SHOWCASE SECTION
       ========================================================================= */}
       <section id="product" className="py-14 sm:py-18 bg-white dark:bg-[#080817] relative overflow-hidden border-t border-slate-200 dark:border-slate-800">
         <div className="max-w-4xl mx-auto px-4 relative z-10">
           <div className="text-center max-w-xl mx-auto mb-8">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold mb-3 shadow-sm">
-              <Sparkles size={14} className="text-blue-600 dark:text-blue-400" /> সরাসরি পণ্যের ভিডিও দেখুন
+              সরাসরি পণ্যের ভিডিও দেখুন
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 dark:text-white leading-tight">
               ভিডিওতে দেখুন আসল <span className="text-gradient-blue">প্রোডাক্ট প্রিভিউ</span>
@@ -450,7 +361,7 @@ export default function Home() {
 
           {/* Centered Custom Video Player */}
           <div className="max-w-[500px] mx-auto">
-            <CustomVideoPlayer src="/images/video.mp4" />
+            <CustomVideoPlayer src="/images/video.mp4" poster="/images/video-thumbnail.jpg" />
 
             {/* Quick Guarantees / Video CTA */}
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-blue-50/70 dark:bg-slate-900/80 border border-blue-200 dark:border-blue-900 shadow-sm backdrop-blur-md">
@@ -475,7 +386,7 @@ export default function Home() {
       </section>
 
       {/* =========================================================================
-          4. PRODUCT GALLERY & SPECIFICATIONS SECTION
+          3. PRODUCT GALLERY & SPECIFICATIONS SECTION
       ========================================================================= */}
       <section className="py-14 sm:py-18 bg-slate-50 dark:bg-[#0c0c24] relative border-t border-slate-200 dark:border-slate-800">
         <div className="max-w-6xl mx-auto px-4">
@@ -597,6 +508,61 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          INLINE ORDER FORM SECTION
+      ========================================================================= */}
+      <section id="order-form" className="py-12 sm:py-16 bg-white dark:bg-[#080817] border-t border-slate-200 dark:border-slate-800">
+        <div className="max-w-4xl mx-auto px-4">
+          <OrderForm />
+        </div>
+      </section>
+
+      {/* =========================================================================
+          4. WHY BUY SECTION
+      ========================================================================= */}
+      <section className="py-14 sm:py-18 bg-slate-50 dark:bg-[#0c0c24] relative border-t border-slate-200 dark:border-slate-800">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold mb-3">
+              🔥 এই বছরের সেরা অফার
+            </div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 dark:text-white">
+              কেন নিবেন এই <span className="text-gradient-blue">ম্যাজিক স্লিভ?</span>
+            </h2>
+            <p className="text-slate-600 dark:text-slate-400 text-sm mt-2 font-medium">
+              ১০০% খাঁটি ও কার্যকর বৈশিষ্ট্যসমূহ এক নজরে দেখে নিন
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            {WHY_POINTS.map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-white dark:bg-slate-900 p-4 sm:p-5 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-600 rounded-2xl flex items-start gap-3.5 transition-all hover:shadow-md hover:shadow-blue-50 dark:hover:shadow-none duration-300 shadow-sm"
+              >
+                <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 border border-blue-200 dark:border-blue-800 font-black text-sm">
+                  ✔
+                </div>
+                <div>
+                  <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed font-semibold">
+                    {item.text}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center pt-8">
+            <button
+              onClick={() => setModalOpen(true)}
+              className="btn-gold py-3.5 px-8 rounded-xl text-sm sm:text-base font-black inline-flex items-center gap-2 shadow-lg pulse-gold cursor-pointer"
+            >
+              <ShoppingBag size={18} /> অর্ডার করতে চাই (৳৯৫০)
+            </button>
           </div>
         </div>
       </section>
