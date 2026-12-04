@@ -186,6 +186,24 @@ export function subscribeForegroundPush(
       if (typeof badgeCount === "number" && !isNaN(badgeCount)) {
         setPwaAppBadge(badgeCount);
       }
+      if (
+        typeof document !== "undefined" &&
+        document.visibilityState !== "visible" &&
+        Notification.permission === "granted" &&
+        "serviceWorker" in navigator
+      ) {
+        const title = data.title || payload.notification?.title || "🛒 নতুন অর্ডার এসেছে!";
+        const body = data.body || payload.notification?.body || "অর্ডারটি দেখতে ক্লিক করুন।";
+        void navigator.serviceWorker.ready.then((reg) =>
+          reg.showNotification(title, {
+            body,
+            icon: "/icon.png",
+            badge: "/icon.png",
+            tag: data.orderId ? `order-${data.orderId}` : "new-order",
+            data: { url: data.url || "/admin/orders" },
+          })
+        );
+      }
       onPayload({ badgeCount, orderId: data.orderId });
     });
   } catch {
