@@ -374,7 +374,7 @@ export default function OrderForm({ isModal = false, isOpen = true, onClose }: O
 
                   <div className="w-12 h-12 rounded-lg overflow-hidden relative bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">
                     <Image
-                      src="/images/products/IMG_7395.jpg"
+                      src="/order-form-product-images/6.7.jpeg"
                       alt="6.7 inch Magic Condom"
                       fill
                       className="object-cover"
@@ -423,7 +423,7 @@ export default function OrderForm({ isModal = false, isOpen = true, onClose }: O
 
                   <div className="w-12 h-12 rounded-lg overflow-hidden relative bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">
                     <Image
-                      src="/images/products/IMG_7393.jpg"
+                      src="/order-form-product-images/5.7.jpeg"
                       alt="5.7 inch Magic Condom"
                       fill
                       className="object-cover"
